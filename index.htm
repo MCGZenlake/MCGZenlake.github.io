@@ -1,0 +1,133 @@
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>页面框架示例</title>
+		<style>
+			:root{
+				--bg:#ffffff;
+				--muted:#f5f6f8;
+				--accent:#0b63ff;
+				--text:#222;
+				/* 将背景图片或渐变设置到此变量，例如： --bg-image: url("/images/bg.jpg"); */
+				--bg-image: none;
+			}
+			html,body{height:100%}
+			body{
+				margin:0;
+				font-family: "Noto serif SC", "Source Han Serif SC", "思源宋体", "Source Han Serif CN", "宋体-简", SimSun, serif;
+				color:var(--text);
+				background:var(--bg);
+				display:flex;
+				flex-direction:column;
+				min-height:100vh;
+				position:relative;
+			}
+
+			/* 全屏背景层：默认留空，可通过 --bg-image 替换为图片或渐变 */
+			.page-bg{
+				position:fixed;
+				inset:0;
+				z-index:-1;
+				background-color:transparent;
+				background-image:var(--bg-image);
+				background-repeat:no-repeat;
+				background-size:cover;
+				background-position:center center;
+			}
+
+			/* 顶部 banner 区域，水平垂直居中 */
+			.header{
+				display:flex;
+				align-items:center;
+				justify-content:center;
+				padding:48px 16px;
+				background:rgba(255,255,255,0.6);
+				backdrop-filter: blur(4px);
+			}
+			.banner{
+				max-width:1000px;
+				width:100%;
+				text-align:center;
+				font-size:28px;
+				font-weight:600;
+				color:#000000;
+				padding:18px 24px;
+				background:rgba(39,197,187,1);
+				border-radius:8px;
+				box-shadow:0 1px 0 rgba(0,0,0,0.02);
+			}
+
+			/* 导航栏占位 */
+			.nav-placeholder{
+				height:64px;
+				display:flex;
+				align-items:center;
+				justify-content:center;
+				border-bottom:1px solid rgba(0,0,0,0.06);
+				background:rgba(255,255,255,0.8);
+			}
+
+			/* 正文占位：占据剩余高度 */
+			.main-placeholder{
+				flex:1 1 auto;
+				min-height:280px;
+				display:flex;
+				align-items:flex-start;
+				justify-content:center;
+				padding:48px 16px;
+			}
+			.main-content-box{
+				width:100%;
+				max-width:1000px;
+				background:transparent;
+				padding:12px;
+				border-radius:6px;
+			}
+
+			/* 页脚 */
+			.footer{
+				text-align:center;
+				padding:14px 12px;
+				font-size:14px;
+				color:#666;
+				border-top:1px solid rgba(0,0,0,0.06);
+				background:rgba(255,255,255,0.9);
+			}
+
+			/* 辅助样式，便于替换为真实内容 */
+			.placeholder-note{color:#999}
+		</style>
+	</head>
+	<body>
+		<!-- 可替换的空背景层：通过 CSS 变量 --bg-image 注入图片或渐变 -->
+		<div class="page-bg" aria-hidden="true"></div>
+
+		<header class="header">
+			<div class="banner">empty - for banner</div>
+		</header>
+
+		<nav class="nav-placeholder">
+			<div class="placeholder-note">
+                <a href="https://zenlake.github.io/index.html">主页</a>
+                <a href="https://zenlake.github.io/about.html" style="margin-left: 16px;">关于</a>
+            </div>
+		</nav>
+
+		<main class="main-placeholder">
+			<div class="main-content-box">
+				<p class="placeholder-note">empty - for main content</p>
+			</div>
+		</main>
+
+		<footer class="footer">
+						<p align="center">制作者：张泽桐 Zenlake Zhang Guangdong</p>
+						<p align="center">地址：广东省广州市黄埔区红山三路航专社区 邮编：510728</p>
+						<p align="center">Address: Hangzhuan Community, Hongshan 3rd Road, <br>
+								Huangpu District, Guangzhou, Guangdong 510728</p>
+						<p align="center">邮箱：<a href="mailto:1464093891@qq.com">1464093891@qq.com</a></p>
+		</footer>
+	</body>
+</html>
